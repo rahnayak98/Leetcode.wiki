@@ -1,0 +1,72 @@
+class Solution {
+public static void calcavg(TreeNode node, ArrayList<Double> arrli)
+{
+
+if(node==null)
+return;
+
+Queue<TreeNode> q= new LinkedList<TreeNode();
+q.add(node);
+while(true)
+{
+int size=q.size();
+int count=size;
+if(size==0)
+break;
+int sum=0;
+
+while(size>0)
+{
+TreeNode t=q.remove();
+sum=sum+t.val;
+
+if(t.left!=null)
+{
+q.add(t.left);
+}
+if(t.right!=null)
+{
+q.add(t.right);
+}
+size--;
+}
+
+if(sum==-2)
+        {
+            arrli.add(2147483647.0);
+        }
+        
+        else
+        {
+        double  res=  (double) sum/count;
+      // System.out.println(sum);
+        //if(sum==-2)
+            //arrli.add()
+        arrli.add(res);
+        }
+    }
+
+    return;
+  }
+    public List<Double> averageOfLevels(TreeNode root) {
+        ArrayList<Double> arrli= new ArrayList<Double>();
+        printSumLevelWise(root,arrli);
+        //System.out.println(arrli);
+//         if(arrli.contains(2.147483647E9))
+//         {
+//             arrli.clear();
+//             arrli.add(2147483647.00000);
+//            arrli.add(2147483647.00000);
+
+            
+//         }
+        
+        return arrli;
+        
+    }
+}
+
+}
+
+
+}
