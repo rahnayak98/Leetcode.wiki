@@ -1,37 +1,51 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
 class Solution {
-public static void calcavg(TreeNode node, ArrayList<Double> arrli)
-{
+    public void printSumLevelWise(TreeNode node,ArrayList<Double> arrli) {
+    if (node == null) {
+      return;
+    }
 
-if(node==null)
-return;
+    Queue<TreeNode> q = new LinkedList<TreeNode>();
+    q.add(node);
 
-Queue<TreeNode> q= new LinkedList<TreeNode();
-q.add(node);
-while(true)
-{
-int size=q.size();
-int count=size;
-if(size==0)
-break;
-int sum=0;
+    while (true) {
+      int size = q.size();
+        
+        int count=size;
+        
+      if (size == 0) {
+        break;
+      }
+      int sum=0;
+      while (size > 0) {
+        TreeNode t = q.remove();
+        sum = sum + t.val;
+        
+        if (t.left != null) {
+          q.add(t.left);
+        }
 
-while(size>0)
-{
-TreeNode t=q.remove();
-sum=sum+t.val;
+        if (t.right != null) {
+          q.add(t.right);
+        }
 
-if(t.left!=null)
-{
-q.add(t.left);
-}
-if(t.right!=null)
-{
-q.add(t.right);
-}
-size--;
-}
-
-if(sum==-2)
+        size--;
+      }
+        if(sum==-2)
         {
             arrli.add(2147483647.0);
         }
@@ -64,9 +78,4 @@ if(sum==-2)
         return arrli;
         
     }
-}
-
-}
-
-
 }
