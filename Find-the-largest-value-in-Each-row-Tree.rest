@@ -1,0 +1,76 @@
+# My Solution
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public static void treetraverse (TreeNode node,ArrayList<ArrayList<Integer> > arr)
+    {
+        if (node == null) {
+      return;
+    }
+
+    Queue<TreeNode> q = new LinkedList<TreeNode>();
+    q.add(node);
+
+    while (true) {
+        ArrayList<Integer> arrli= new ArrayList<Integer>();
+
+            int size = q.size();
+
+        
+      if (size == 0) {
+        break;
+      }
+      while (size > 0) {
+
+        TreeNode t = q.remove();
+        arrli.add(t.val);
+        if (t.left != null) {
+          q.add(t.left);
+        }
+
+        if (t.right != null) {
+          q.add(t.right);
+        }
+
+        size--;
+      }
+        arr.add(arrli);
+        
+        System.out.println(arr);
+        
+        
+    }
+        return;
+        
+    }
+    
+    public List<Integer> largestValues(TreeNode root) {
+ArrayList<ArrayList<Integer> > aList = new ArrayList<ArrayList<Integer> >();
+        
+        
+        ArrayList<Integer> arrli= new ArrayList<Integer>();
+        
+        
+        
+        treetraverse(root,aList);
+        for(int i=0;i<aList.size();i++)
+        {
+            arrli.add(Collections.max(aList.get(i)));
+        }
+        return arrli;
+        
+        }
+}
