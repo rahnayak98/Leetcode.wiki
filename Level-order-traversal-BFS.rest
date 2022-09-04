@@ -1,0 +1,75 @@
+
+# My Solution
+
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public static void treetraverse(TreeNode node, List<List<Integer>> aList)
+    {
+         if (node == null) {
+      return;
+    }
+
+    Queue<TreeNode> q = new LinkedList<TreeNode>();
+    q.add(node);
+
+    while (true) {
+        ArrayList<Integer> arr= new ArrayList<Integer>();
+
+            int size = q.size();
+
+        
+      if (size == 0) {
+        break;
+      }
+      while (size > 0) {
+
+        TreeNode t = q.remove();
+        arr.add(t.val);
+        if (t.left != null) {
+          q.add(t.left);
+        }
+
+        if (t.right != null) {
+          q.add(t.right);
+        }
+
+        size--;
+      }
+        aList.add(arr);
+        
+        System.out.println(aList);
+        
+        
+    }
+        return;
+    }
+        
+    
+    public List<List<Integer>> levelOrder(TreeNode root) {
+List<List<Integer>> aList = new ArrayList<List<Integer>>();
+  
+    
+    treetraverse(root,aList);
+        
+        System.out.println(aList);
+        return aList;
+    
+    }
+}
+
+
+
