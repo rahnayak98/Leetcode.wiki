@@ -1,0 +1,61 @@
+# My Solution
+/*
+// Definition for a Node.
+class Node {
+    public int val;
+    public List<Node> children;
+
+    public Node() {}
+
+    public Node(int _val) {
+        val = _val;
+    }
+
+    public Node(int _val, List<Node> _children) {
+        val = _val;
+        children = _children;
+    }
+};
+*/
+
+class Solution {
+    public static void treetraverse(Node node,List<List<Integer>> arrli)
+    {
+        if(node==null)
+            return;
+        
+        Queue<Node> q= new LinkedList<Node>();
+        q.add(node);
+        while(true)
+        {
+            ArrayList<Integer> arr= new ArrayList<Integer>();
+            int size=q.size();
+            if(size==0)
+            {
+                break;
+            }
+            while(size>0)
+            {
+             Node t= q.remove();
+                arr.add(t.val);
+                
+            q.addAll(t.children);
+                
+            
+                size--;
+            }
+        arrli.add(arr);
+        }
+        
+        
+    }
+    
+    
+    
+    public List<List<Integer>> levelOrder(Node root) {
+List<List<Integer> > aList = 
+                  new ArrayList<List<Integer> >();        
+        treetraverse(root,aList);
+        return aList;
+    }
+}
