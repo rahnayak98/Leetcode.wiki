@@ -1,0 +1,67 @@
+
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public static void printPaths(TreeNode node,List<String> arr)
+    {
+        int path[] = new int[1000];
+                
+
+        printPathsRecur(node, path, 0,arr);
+    }
+   public static void printPathsRecur(TreeNode node, int path[], int pathLen,List<String> arr)
+    {
+               
+
+        if (node == null)
+            return;
+  
+        /* append this node to the path array */
+path[pathLen] = node.val;
+       pathLen++;
+  
+        /* it's a leaf, so print the path that lead to here  */
+        if (node.left == null && node.right == null)
+            printArray(path, pathLen,arr);
+        else
+        {
+            /* otherwise try both subtrees */
+            printPathsRecur(node.left, path, pathLen,arr);
+            printPathsRecur(node.right, path, pathLen,arr);
+        }
+    }
+   public static void printArray(int ints[], int len,List<String> sarr)
+    {
+        int i;
+       String s="";
+        for (i = 0; i < len; i++)
+        {
+            s=s+Integer.toString(ints[i]);
+                if(i<len-1)
+                    s+="->";
+        }
+        sarr.add(s);
+       System.out.print(sarr);
+    }
+    
+    
+    public List<String> binaryTreePaths(TreeNode root) {
+        ArrayList<Integer> aList= new ArrayList<Integer>();
+        List<String> starr = new ArrayList<String>();
+        printPaths(root,starr);
+        return starr;
+    }
+}
