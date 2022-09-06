@@ -1,0 +1,68 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public static void printpaths(TreeNode node,List<List<Integer>> arrli,int tsum)
+    {
+        int path[]= new int[6000];
+        printpathsrecur(node,path,0,arrli,tsum);
+    }
+    public static void printpathsrecur(TreeNode node,int path[],int pathlen,List<List<Integer>> aList,int tsum)
+    {
+     if(node==null)
+         return;
+        
+        path[pathlen]=node.val;
+      //  sum+=node.val;
+        pathlen++;
+        
+        if(node.left==null && node.right==null)
+        {
+            printsumpath(path,pathlen,aList,tsum);
+            
+        }
+        else
+        {
+            printpathsrecur(node.left,path,pathlen,aList,tsum);
+        printpathsrecur(node.right,path,pathlen,aList,tsum);
+
+        }
+        
+    }
+    public static void printsumpath(int ints[],int j,List<List<Integer>> aList,int tarsum)
+    {
+        ArrayList<Integer> arr= new ArrayList<Integer>();
+        int sum=0;
+        for(int i=0;i<j;i++)
+        {
+            arr.add(ints[i]);
+        }
+        for(int i=0;i<j;i++)
+        {
+            sum+=arr.get(i);
+        }
+        if(sum==tarsum)
+        {
+        aList.add(arr);
+        }
+        System.out.println(aList);
+    }
+    
+    public List<List<Integer>> pathSum(TreeNode root, int targetSum) {
+        List<List<Integer>> aLi=new  ArrayList<List<Integer>>();
+        printpaths(root,aLi,targetSum);
+        return aLi;
+    }
+}
