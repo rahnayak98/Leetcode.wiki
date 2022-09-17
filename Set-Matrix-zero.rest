@@ -1,0 +1,51 @@
+class Solution {
+    
+    public static void setrow(int[][] matrix,int row, int col )
+    {
+        for (int j = 0; j < col; j++) {  // 5 instead of 4
+        matrix[row][j] = 0;
+    }
+     
+    }
+       public static void setcol(int[][] matrix,int row, int col )
+    {
+        for (int j = 0; j < matrix.length; j++) {  // 5 instead of 4
+        matrix[j][col] = 0;
+    }
+       }
+    
+    public void setZeroes(int[][] matrix) {
+    int row=matrix.length;
+        int col=matrix[0].length;
+        ArrayList<Integer> arr= new ArrayList<Integer>();
+                ArrayList<Integer> arrli= new ArrayList<Integer>();
+
+        for(int i=0;i<row;i++)
+        {
+            for(int j=0;j<col;j++)
+            {
+                if(matrix[i][j]==0)
+                {
+                    arr.add(i);
+                    arrli.add(j);
+
+                  // setrow(matrix,i,col);
+                    //setcol(matrix,row,j);
+
+                }
+            }
+        }
+        
+        for(int i=0;i<arr.size();i++)
+        {
+            setrow(matrix,arr.get(i),col);
+        }
+        
+        for(int i=0;i<arrli.size();i++)
+        {
+            setcol(matrix,row,arrli.get(i));
+        }
+        
+        
+    }
+}
