@@ -1,0 +1,68 @@
+# My Solution
+class Solution {
+   public static boolean isPalindrome(String str)
+    {
+        // Initializing an empty string to store the reverse
+        // of the original str
+        String rev = "";
+ 
+        // Initializing a new boolean variable for the
+        // answer
+        boolean ans = false;
+ 
+        for (int i = str.length() - 1; i >= 0; i--) {
+            rev = rev + str.charAt(i);
+        }
+ 
+        // Checking if both the strings are equal
+        if (str.equals(rev)) {
+            ans = true;
+        }
+        return ans;
+    }
+    
+    
+    public List<List<Integer>> palindromePairs(String[] words) {
+        List<List<Integer>> arr= new ArrayList<List<Integer>>();
+                List<List<Integer>> aList= new ArrayList<List<Integer>>();
+
+        for(int i=0;i<words.length;i++)
+        {
+
+            for(int j=0;j<words.length;j++)
+            {
+        ArrayList<Integer> arrli= new ArrayList<Integer>();
+
+                
+                String s=words[i]+words[j];
+                
+              //  System.out.println(i+ " "+ j);
+                if(isPalindrome(s) && i!=j)
+                {
+
+                     arrli.add(i);
+                      arrli.add(j);
+                    // break;
+                    //System.out.println(i+ " "+ j);
+
+                }
+       arr.add(arrli);
+
+            }
+        }
+        for(int i=0;i<arr.size();i++)
+        {
+            if(!((arr.get(i)).isEmpty()))
+               {
+                   aList.add(arr.get(i));
+               }
+        }
+        
+        
+        return aList;
+    }
+}
+
+
+# Better solution
+
