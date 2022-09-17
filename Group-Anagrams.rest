@@ -1,0 +1,29 @@
+# My Solution
+class Solution {
+    public List<List<String>> groupAnagrams(String[] strs) {
+        
+List<List<String>> res= new ArrayList<>();
+   
+        HashMap<String,List<String>> hmap= new HashMap<>();
+        for(String current:strs)
+        {
+            char arr[]= current.toCharArray();
+            Arrays.sort(arr);
+            String tes= new String(arr);
+            
+            if(!(hmap.containsKey(tes)))
+            {
+                hmap.put(tes,new ArrayList<>());
+            }
+            hmap.get(tes).add(current);
+            
+        }
+        res.addAll(hmap.values());        
+        
+        return res;
+        
+        
+        
+        
+    }
+}
