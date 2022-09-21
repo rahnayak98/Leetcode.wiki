@@ -1,0 +1,51 @@
+# My solution
+class Solution {
+    public static void ans(int nums[],int i,int j,ArrayList<Integer> arr)
+    {
+        int sum=0;
+        nums[j]=i+nums[j];
+        for(int k=0;k<nums.length;k++)
+        {
+         
+            if(nums[k]%2==0)
+                sum+=nums[k];
+            
+            
+        }
+        arr.add(sum);
+     //   System.out.println(arr);
+    }
+   
+    public int[] sumEvenAfterQueries(int[] nums, int[][] queries) {
+        ArrayList<Integer> arrli= new ArrayList<Integer>();
+        // int a=queries[i][0];
+        // int b=queries[i][1];
+        
+        for(int i=0;i<queries.length;i++)
+        {
+            ans(nums,queries[i][0],queries[i][1],arrli);
+        }
+                int arr[] = new int[queries.length];
+
+        for (int i = 0; i < arrli.size(); i++)
+            arr[i] = arrli.get(i);
+        
+        return arr;
+    }
+}
+
+# Optimal solution
+int[] sums = new int[A.length];
+        int evn_sum = 0;
+        for (int a: A) if (a % 2 == 0) evn_sum += a;
+        
+        for (int i=0;i<A.length;i++){
+            int val = queries[i][0];
+            int index = queries[i][1];
+            if (A[index] % 2 == 0) evn_sum -= A[index]; //check if current is even then we are going 
+            A[index] += val; // add the value           //to reduce the even sum value as we are changing it
+            if (A[index] % 2 == 0) evn_sum += A[index]; // check again, 
+                                                        // if its still even then add it to even sum
+            sums[i] = evn_sum;
+        }
+        return sums;
