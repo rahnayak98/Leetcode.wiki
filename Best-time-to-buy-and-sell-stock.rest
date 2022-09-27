@@ -1,0 +1,33 @@
+class Solution {
+    public int maxProfit(int[] prices) {
+        int leftptr=0;
+        int rightptr=1;
+        int profit=0;
+        int max=0;
+       
+            ArrayList<Integer> arrli= new ArrayList<Integer>();
+            while(rightptr<prices.length)
+            {
+                if(prices[leftptr]>prices[rightptr])
+                {
+                    leftptr=rightptr;
+                    rightptr++;
+                   
+                }
+                else
+                {
+                    
+                profit=prices[rightptr]-prices[leftptr];
+                  
+                    max=Math.max(max,profit);
+                    rightptr++;
+                }
+            }
+            
+            return max;
+        
+        
+        
+        
+    }
+}
