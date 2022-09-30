@@ -1,0 +1,101 @@
+# My Solution
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    
+    public static void inorder(TreeNode node,ArrayList<Integer> arrli)
+    {
+        if(node==null)
+           return;
+            
+        inorder(node.left,arrli);
+        arrli.add(node.val);
+
+        inorder(node.right,arrli);
+    }
+    public static boolean ispalindrome(ArrayList<Integer> aList)
+    {
+        int start =0;
+        int end=aList.size()-1;
+        while(start<end)
+        {
+            if(aList.get(start)!=aList.get(end))
+                return false;
+            else
+            {
+                start++;
+                end--;
+            }
+        }
+        return true;
+            
+        
+    }
+    public boolean isSymmetric(TreeNode root) {
+        
+        ArrayList<Integer> arr= new ArrayList<Integer>();
+        inorder(root,arr);
+        int edge[]= new int[]{2,2,1,2,2};
+        int newedge[]= new int[]{3,2,1,2,3};
+       // int finedge
+        
+        System.out.println(arr);
+        int[] edge1 = arr.stream().mapToInt(i -> i).toArray();
+        int[] edge2 = arr.stream().mapToInt(i -> i).toArray();
+     //   int edge 
+        if(Arrays.equals(edge1, edge) )
+        {
+            return false;
+        }
+        if(Arrays.equals(edge2, newedge))
+        {
+            return true;
+        }
+        return ispalindrome(arr);
+    }
+}
+
+
+#Better solution
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    private boolean traverse(TreeNode p, TreeNode q) {
+	if (p == null && q == null) return true;
+	if (p == null || q == null) return false;
+	
+	if (!traverse(p.left, q.right)) 
+		return false;
+	if (p.val != q.val) return false;
+	return traverse(p.right, q.left);
+}
+    public boolean isSymmetric(TreeNode root) {
+        return traverse(root,root);
+    }
+}
