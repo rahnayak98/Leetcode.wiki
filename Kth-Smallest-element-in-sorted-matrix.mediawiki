@@ -1,0 +1,16 @@
+class Solution {
+    public int kthSmallest(int[][] matrix, int k) {
+        ArrayList<Integer> arrli= new ArrayList<Integer>();
+        for(int i=0;i<matrix.length;i++)
+        {
+            
+         //   arrli.add(matrix[i]);
+            for(int j=0;j<matrix[0].length;j++)
+            {
+                arrli.add(matrix[i][j]);
+            }
+        }
+        Collections.sort(arrli);
+        return arrli.get(k-1);
+    }
+}
