@@ -1,0 +1,21 @@
+class Solution {
+    public List<String> generateParenthesis(int n) {
+        List<String> arrli= new ArrayList();
+        
+        backtrack(arrli,"",0,0,n);
+        return arrli;
+    }
+    private void backtrack(List<String> arrli,String res, int open, int close, int max)
+    {
+        if(res.length()==max*2)
+        {
+            arrli.add(res);
+            return;
+        }
+        
+        if(open<max)backtrack(arrli,res+"(",open+1,close,max);
+        if(close<open)backtrack(arrli,res+")",open,close+1,max);
+        
+        
+    }
+}
