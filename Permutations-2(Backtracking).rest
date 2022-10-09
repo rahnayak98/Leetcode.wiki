@@ -1,0 +1,45 @@
+class Solution {
+    public List<List<Integer>> permuteUnique(int[] nums) {
+       List<List<Integer>> arr= new ArrayList<List<Integer>>();
+        List<List<Integer>> res= new ArrayList<List<Integer>>();
+        boolean used[]= new boolean[nums.length];
+        
+        backtrack(arr,new ArrayList(),nums,used);
+        
+        for(int i=0;i<arr.size();i++)
+        {
+            if(!(res.contains(arr.get(i))))
+            {
+                res.add(arr.get(i));
+            }
+        }
+        
+        return res;
+    }
+    
+   public static void backtrack(List<List<Integer>> arr,ArrayList<Integer> arrli,int[] nums,boolean used[])
+    {
+        if(arrli.size()==nums.length)
+        {
+            arr.add(new ArrayList<>(arrli));
+                return;
+        }
+        
+        for(int i=0;i<nums.length;++i)
+        {
+            if(used[i])
+                continue;
+            
+            used[i]=true;
+            arrli.add(nums[i]);
+            
+            backtrack(arr,arrli,nums,used);
+            
+            arrli.remove(arrli.size()-1);
+            used[i]=false;
+            
+            
+        }
+   }
+    
+}
