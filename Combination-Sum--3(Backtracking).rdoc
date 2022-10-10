@@ -1,0 +1,28 @@
+class Solution {
+    public List<List<Integer>> combinationSum3(int k, int n) {
+        List<List<Integer>> arr= new ArrayList();
+        
+        backtrack(1,arr,new ArrayList<Integer>(),n,k);
+     
+        
+        return arr;
+    }
+    
+    public static void backtrack(int start,List<List<Integer>> arr,ArrayList<Integer> arrli,int n, int k)
+    {
+        if(n==0 && arrli.size()==k)
+        {
+            arr.add(new ArrayList(arrli));
+            
+        }
+        if(n<0)
+            return;
+        
+        for(int i=start;i<=9;i++)
+        {
+            arrli.add(i);
+            backtrack(i+1,arr,arrli,n-i,k);
+            arrli.remove(arrli.size()-1);
+        }
+    }
+}
