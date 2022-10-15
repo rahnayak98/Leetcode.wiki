@@ -1,0 +1,48 @@
+# My Solution
+class Solution {
+    public String getPermutation(int n, int k) {
+        List<List<Integer>> arr= new ArrayList<List<Integer>>();
+        int nums[]= new int[n];
+        boolean used[]= new boolean[n];
+//         for(int i=0;i<n;i++)
+//         {
+//             nums[i]=i+1;
+//         }
+        
+        backtrack(arr,new ArrayList(),used,n);
+        
+        
+    List<Integer> arrli=arr.get(k-1);
+        String result="";
+        for(int i=0;i<arrli.size();i++)
+        {
+            result+=String.valueOf(arrli.get(i)); 
+        }
+        return result;
+    }
+    
+    
+    public static void backtrack(List<List<Integer>> arr,ArrayList<Integer> arrli,boolean used[],int n)
+    {
+        if(arrli.size()==n)
+        {
+            arr.add(new ArrayList<>(arrli));
+                return;
+        }
+        
+        for(int i=0;i<n;i++)
+        {
+            if(used[i])
+                continue;
+            
+            used[i]=true;
+            arrli.add(i+1);
+            
+            backtrack(arr,arrli,used,n);
+            
+            arrli.remove(arrli.size()-1);
+            used[i]=false;
+        }
+        
+    }
+}
