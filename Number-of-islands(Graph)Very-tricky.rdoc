@@ -1,0 +1,52 @@
+class Pair{
+    int first;
+    int second;
+    Pair(int first,int second){
+        this.first=first;
+        this.second=second;
+    }
+}
+class Solution {
+    public int numIslands(char[][] grid) {
+        int m=grid.length;
+        int n=grid[0].length;
+        int vis[][]=new int[m][n];
+        int cnt=0;
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++){
+                if(vis[i][j]==0 && grid[i][j]=='1'){
+                    cnt++;
+                    bfs(i,j,vis,grid);
+                }
+            }
+        }
+        return cnt;
+    }
+    public void bfs(int row, int col, int[][] vis,char[][] grid){
+        vis[row][col]=1;
+        Queue<Pair> qu=new LinkedList<>();
+        qu.add(new Pair(row,col));
+        int m=grid.length;
+        int n=grid[0].length;
+        while(!qu.isEmpty()){
+            int currrow=qu.peek().first;
+            int currcol=qu.peek().second;
+            qu.remove();
+            for(int delrow=-1;delrow<=1;delrow++){
+                for(int delcol=-1;delcol<=1;delcol++){
+                        if((delrow==-1 && delcol==0)||(delrow==0 && delcol==1) || (delrow==1 && delcol==0) || (delrow==0 && delcol==-1)){ 
+						/*Striver taught using 8 direction but here in question it has given 
+						only 4 direction*/
+                            int indrow=currrow+delrow;
+                            int indcol=currcol+delcol;
+                            if(indrow>=0 && indrow<m && indcol>=0 && indcol<n && vis[indrow][indcol]!=1 && grid[indrow][indcol]=='1'){
+                                vis[indrow][indcol]=1;
+                                qu.add(new Pair(indrow,indcol));
+                            }
+                        }
+                }
+            }
+        }
+        
+    }
+}
