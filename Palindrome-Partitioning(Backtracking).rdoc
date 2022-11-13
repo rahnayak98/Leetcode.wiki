@@ -1,0 +1,61 @@
+class Solution {
+    public List<List<String>> partition(String s) {
+        List<List<String>> res= new ArrayList<>();
+        
+        ArrayList<String> arr= new ArrayList<>();
+        
+        backtrack(0,s,res,arr);
+        return res;
+    }
+    
+    
+    public void backtrack(int index,String s,List<List<String>> res,ArrayList<String> arr)
+    {
+        if(index==s.length())
+        {
+            res.add(new ArrayList<String>(arr));
+            return;
+            
+        }
+        
+        for(int i=index;i<s.length();i++)
+        {
+            
+            if(ispalindrome(s,index,i))
+            {
+                arr.add(s.substring(index,i+1));
+                backtrack(i+1,s,res,arr);
+                arr.remove(arr.size()-1);
+                
+            }
+            
+            
+            
+        }
+        
+        
+        
+        
+    }
+    
+    public boolean ispalindrome(String s,int start,int end)
+    {
+        
+        while(start<=end)
+        {
+            
+            if(s.charAt(start++)!=s.charAt(end--))
+            {
+                return false;
+            }
+            
+        }
+        return true;
+        
+        
+    }
+    
+    
+    
+    
+}
