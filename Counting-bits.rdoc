@@ -1,0 +1,36 @@
+class Solution {
+    
+    public static int count1(String s)
+    {
+        
+        int count=0;
+        char arr[]=s.toCharArray();
+        
+        for(int i=0;i<arr.length;i++)
+        {
+            if(arr[i]=='1')
+                count++;
+        }
+        return count;
+        
+        
+    }
+    
+    public int[] countBits(int n) {
+        
+        
+        int res[]= new int[n+1];
+        ArrayList<Integer> arrli= new ArrayList<>();
+        
+        for(int i=0;i<=n;i++)
+        {
+        
+        String s=Integer.toBinaryString(i);
+            
+            res[i]=(count1(s));
+        }
+       // System.out.println(arrli);
+        
+        return res;
+    }
+}
