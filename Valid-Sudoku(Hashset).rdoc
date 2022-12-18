@@ -1,0 +1,23 @@
+class Solution {
+    public boolean isValidSudoku(char[][] board) {
+        HashSet<String> set= new HashSet<>();
+
+        for(int i=0;i<9;i++)
+        {
+            for(int j=0;j<9;j++)
+            {
+                char curval=board[i][j];
+                if(curval!='.')
+                {
+                    if(!set.add(curval +" found in row "+ i) ||
+                    !set.add(curval +" found in col "+ j) ||
+                    !set.add(curval +" found in subbox "+ i/3 +"- "+ j/3)
+                    )
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+}
