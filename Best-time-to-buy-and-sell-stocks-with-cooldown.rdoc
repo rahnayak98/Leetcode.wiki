@@ -1,0 +1,28 @@
+class Solution {
+    public int maxProfit(int[] prices) {
+        int n = prices.length;
+        // return rec(p, 0, 0);
+        int[][] dp = new int[n][2];
+        for (int[] arr : dp) {
+            Arrays.fill(arr, -1);
+        }
+        // return memo(p,0,0,dp);
+         return tabu(prices,n,0);
+        //return space(p, n, 0);
+    }
+    public  int tabu(int[] arr, int n, int stock) {
+        int[][] dp = new int[n + 2][2];
+        dp[n][0] = dp[n][1] = dp[n + 1][0] = dp[n + 1][1] = 0;
+
+        for (int i = n - 1; i >= 0; i--) {
+            for (int j = 0; j <= 1; j++) {
+                if (j == 0) {
+                    dp[i][j] = Math.max(dp[i + 1][j], -arr[i] + dp[i + 1][j + 1]);
+                } else {
+                    dp[i][j] = Math.max(dp[i + 1][j], arr[i] + dp[i + 2][j - 1]);
+                }
+            }
+        }
+        return dp[0][0];
+    }
+}
