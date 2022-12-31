@@ -1,0 +1,28 @@
+class Solution {
+    public int[] frequencySort(int[] nums) {
+        Map<Integer,Integer> hmap= new HashMap<>();
+
+        for(int i=0;i<nums.length;i++)
+        {
+            hmap.put(nums[i],hmap.getOrDefault(nums[i],0)+1);
+        }   
+
+        List<Integer> list= new ArrayList<>(hmap.keySet());
+        Collections.sort(list, (a,b)->
+        
+        {
+      return (hmap.get(a)==hmap.get(b))? b-a:hmap.get(a)-hmap.get(b);
+        }
+        );
+        int res[]= new int[nums.length];
+        int i=0;
+        for(int num:list)
+        {
+            for(int j=0;j<hmap.get(num);j++)
+            {
+                res[i++]=num;
+            }
+        }
+        return res;
+    }
+}
