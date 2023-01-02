@@ -1,0 +1,9 @@
+class Solution {
+    public int maxDistance(int[] colors) {
+        int left=0,right=colors.length-1;
+        while(colors[colors.length-1]==colors[left])left++;
+        while(colors[0]==colors[right]) right--;
+        return Math.max(right,colors.length-1-left);
+        
+    }
+}
