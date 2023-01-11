@@ -1,0 +1,39 @@
+class Solution {
+    public int minTime(int n, int[][] edges, List<Boolean> hasApple) {
+        List<Integer>[] adj = new List[n];
+
+        for(int i=0;i<n;i++)
+        {
+            adj[i]=new ArrayList<>();
+
+        }
+        for(int edge[]:edges)
+        {
+            adj[edge[0]].add(edge[1]);
+            adj[edge[1]].add(edge[0]);
+        }
+        boolean visited[]= new boolean[n];
+        visited[0]=true;
+        return dfs(adj,0,hasApple,visited);
+    }
+
+    public int dfs( List<Integer>[] adj,int curr,List<Boolean> hasApple,boolean visited[])
+    {
+        int res=0;
+
+        for(int next:adj[curr])
+        {
+            if(visited[next])
+            continue;
+
+            visited[next]=true;
+            res+=dfs(adj,next,hasApple,visited);
+        }
+
+        if((res>0||hasApple.get(curr)) && curr!=0)
+        {
+            res+=2;
+        }
+        return res;
+    }
+}
