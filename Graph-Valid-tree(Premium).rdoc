@@ -1,0 +1,61 @@
+class Solution {
+    private int[] rank;
+    private int[]root;
+    
+    public boolean validTree(int n, int[][] edges) {
+            if(edges.length!=n-1)return false;
+            rank= new  int[n];
+            root= new int[n];
+
+
+
+        for(int i=0;i<n;i++)
+        {
+            rank[i]=1;
+            root[i]=i;            
+        }
+        for(int edge[]:edges)
+        {
+            if(isConnected(edge[0],edge[1]))
+            return false;
+
+            union(edge[0],edge[1]);
+        }
+        return true;
+    }
+
+    public int find(int x)
+    {
+        if(root[x]==x)
+        return x;
+
+        return root[x]=find(root[x]);
+    }
+    public boolean isConnected(int x,int y)
+    {
+        return find(x)==find(y);
+    }
+    public void union(int x,int y)
+    {
+        int rootX=root[x];
+        int rootY=root[y];
+
+        if(rootX!=rootY)
+        {
+            if(rank[rootX]>rank[rootY])
+            {
+                root[rootY]=rootX;
+            }
+            else if(rank[rootY]>rank[rootX])
+            {
+                root[rootX]=rootY;
+            }
+            else{
+                root[rootY]=rootX;
+                rank[rootX]+=1;
+
+            }
+        }
+    }
+
+}
