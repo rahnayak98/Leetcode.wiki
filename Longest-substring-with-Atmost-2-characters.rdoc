@@ -1,0 +1,22 @@
+class Solution {
+    public int lengthOfLongestSubstringTwoDistinct(String s) {
+        int left=0,right=0,maxlen=0;
+        Map<Character,Integer>hmap= new HashMap<>();
+        while(right<s.length())
+        {
+            hmap.put(s.charAt(right),right);
+
+            if(hmap.size()==3)
+            {
+                int smallestind=Collections.min(hmap.values());
+                hmap.remove(s.charAt(smallestind));
+                left=smallestind+1;
+            }
+            maxlen=Math.max(maxlen,right-left+1);
+
+            right++;
+        }
+
+        return maxlen;
+    }
+}
