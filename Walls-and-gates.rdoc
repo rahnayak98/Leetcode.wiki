@@ -1,0 +1,38 @@
+class Solution {
+    public void wallsAndGates(int[][] rooms) {
+        int m=rooms.length;
+        int n=rooms[0].length;
+        Queue<int[]> q= new LinkedList<>();
+        int dirs[][]={{-1,0},{1,0},{0,-1},{0,1}};
+        for(int i=0;i<m;i++)
+        {
+            for(int j=0;j<n;j++)
+            {
+                if(rooms[i][j]==0)
+                {
+                    q.offer(new int[]{i,j});
+                }
+            }
+        }
+
+        while(!q.isEmpty())
+        {
+            int curpos[]=q.poll();
+
+            for(int[] dir: dirs)
+            {
+                int X=curpos[0]+dir[0];
+                int Y=curpos[1]+dir[1];
+
+if(X<0 || Y<0 || X>=m || Y>=n || rooms[X][Y]!=Integer.MAX_VALUE)                    continue;
+                    rooms[X][Y]=rooms[curpos[0]][curpos[1]]+1;
+                    q.offer(new int[]{X,Y});
+
+
+
+            }
+        }
+
+
+    }
+}
