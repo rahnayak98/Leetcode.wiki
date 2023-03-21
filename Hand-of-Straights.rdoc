@@ -1,0 +1,34 @@
+class Solution {
+    public boolean isNStraightHand(int[] hand, int groupSize) {
+        if(hand.length%groupSize!=0) return false;
+
+        TreeMap<Integer,Integer> tmap= new TreeMap<>();
+        for(int i:hand)
+        {
+            if(!tmap.containsKey(i))
+            {
+                tmap.put(i,1);
+            }
+            else
+            {
+                tmap.replace(i,tmap.get(i)+1);
+            }
+        }
+
+        while(tmap.size()>0)
+        {
+            int minval=tmap.firstKey();
+            for(int i=minval;i<minval+groupSize;i++)
+            {
+                if(!tmap.containsKey(i)) return false;
+                int count=tmap.get(i);
+                if(count==1)tmap.remove(i);
+                else
+                tmap.replace(i,count-1);
+
+            }
+        }
+
+        return true;
+    }
+}
