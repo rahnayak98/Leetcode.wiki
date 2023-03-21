@@ -1,0 +1,41 @@
+class Solution {
+    public int networkDelayTime(int[][] times, int n, int k) {
+        Map<Integer,Map<Integer,Integer>> hmap= new HashMap<>();
+        for(int[] nums:times)
+        {
+            hmap.putIfAbsent(nums[0],new HashMap<>());
+            hmap.get(nums[0]).put(nums[1],nums[2]);
+        }
+
+        Queue<int[]> q= new PriorityQueue<>((a,b)->(a[0]-b[0]));
+
+        boolean[] visited= new boolean[n+1];
+
+        q.add(new int[]{0,k});
+
+        int res=0;
+
+        while(!q.isEmpty())
+        {
+            int []cur=q.remove();
+            int curnode=cur[1];
+            int curdist=cur[0];
+            if(visited[curnode]) continue;
+
+            visited[curnode]=true;
+            res=curdist;
+            n--;
+            if(hmap.containsKey(curnode))
+            {
+                for(int next:hmap.get(curnode).keySet())
+                {
+                    q.add(new int[]{curdist+ hmap.get(curnode).get(next),next});
+                }
+            }
+
+        }
+
+        return n==0?res :-1;
+
+    }
+}
