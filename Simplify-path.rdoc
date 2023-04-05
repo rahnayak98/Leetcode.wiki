@@ -1,0 +1,35 @@
+class Solution {
+    public String simplifyPath(String path) {
+        Stack<String> stack= new Stack<String>();
+
+        String[] comp=path.split("/");
+
+        for(String dir:comp)
+        {
+            if(dir.equals(".") || dir.isEmpty())
+            {
+                continue;
+            }
+            else if(dir.equals(".."))
+            {
+                if(!stack.isEmpty())
+                {
+                    stack.pop();
+                }
+                
+            }
+            else
+                {
+                    stack.add(dir);
+                }
+        }
+        StringBuilder res= new StringBuilder();
+
+        for(String dir:stack)
+        {
+            res.append("/");
+            res.append(dir);
+        }
+        return res.length()>0?res.toString():"/";
+    }
+}
