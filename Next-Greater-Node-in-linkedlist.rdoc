@@ -1,0 +1,52 @@
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public int[] nextLargerNodes(ListNode head) {
+        ArrayList<Integer> arrli= new ArrayList<>();
+
+        ListNode dummy=head;
+
+        
+        while(dummy!=null)
+        {
+            arrli.add(dummy.val);
+            dummy=dummy.next;
+        }
+        int buf[]= new int[arrli.size()];
+
+        for(int i=0;i<buf.length;i++)
+        {
+            buf[i]=arrli.get(i);
+        }
+
+        int res[]= new int[arrli.size()];
+        Stack<Integer> st= new Stack<>();
+
+        for(int i=res.length-1;i>=0;i--)
+        {
+            while(!st.isEmpty() && st.peek()<=buf[i])
+            {
+                st.pop();
+            }
+            res[i]=st.isEmpty()?0:st.peek();
+            st.push(buf[i]);
+
+        }
+
+        return res;
+
+
+
+
+
+
+    }
+}
